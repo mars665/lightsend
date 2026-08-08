@@ -1,0 +1,17 @@
+{
+  "name": "codesend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QRコードを使わない、短いコードによる一時データ転送",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

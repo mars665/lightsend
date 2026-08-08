@@ -1,0 +1,43 @@
+:root { color-scheme: dark; --bg:#0b0f14; --panel:#121820; --line:#26303b; --text:#f4f7fa; --muted:#8f9ba8; --accent:#47e6aa; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% -15%,#1a2d2a 0,transparent 38%),var(--bg); color:var(--text); font-family:Inter,"Noto Sans JP",system-ui,sans-serif; }
+main { width:min(680px,calc(100% - 32px)); margin:auto; padding:36px 0 28px; }
+header { display:flex; align-items:center; gap:12px; }
+.logo { display:grid; place-items:center; width:42px; height:42px; border:1px solid #5df0b7; border-radius:13px; color:var(--accent); font-weight:900; font-size:23px; }
+h1 { margin:0; font-size:18px; letter-spacing:.02em; } header p { margin:2px 0 0; color:var(--muted); font-size:12px; }
+.hero { padding:65px 0 40px; }
+.eyebrow { color:var(--accent); font:700 11px/1 monospace; letter-spacing:.18em; }
+h2 { margin:14px 0; font-size:clamp(36px,8vw,60px); line-height:1.16; letter-spacing:-.05em; }
+h2 em { color:var(--accent); font-style:normal; }
+.hero p { max-width:560px; color:var(--muted); line-height:1.8; }
+.tabs { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--line); }
+.tab { padding:16px; border:0; border-bottom:2px solid transparent; background:none; color:var(--muted); font-size:15px; cursor:pointer; }
+.tab.active { color:var(--text); border-color:var(--accent); font-weight:700; }
+.panel { display:none; padding:26px 0; } .panel.active { display:block; }
+.drop { min-height:230px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; border:1px dashed #3b4855; border-radius:20px; background:rgba(18,24,32,.75); cursor:pointer; transition:.2s; }
+.drop:hover,.drop.drag { border-color:var(--accent); background:#14231f; transform:translateY(-2px); }
+.upload-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; color:#08110e; background:var(--accent); font-size:28px; }
+.drop strong { font-size:18px; } .drop small,.note { text-align:center; color:var(--muted); line-height:1.7; }
+.selected { padding:15px 18px; margin-top:14px; border:1px solid var(--line); border-radius:12px; color:#cdd5dc; }
+button { font:inherit; } .primary,.secondary { width:100%; padding:15px; margin-top:14px; border:0; border-radius:12px; font-weight:800; cursor:pointer; }
+.primary { background:var(--accent); color:#07130e; } .primary:disabled { opacity:.35; cursor:not-allowed; }
+.secondary { background:#202a34; color:var(--text); }
+.result { margin-top:20px; padding:28px; text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:18px; }
+.result small,.result p { color:var(--muted); } .result p { font-size:12px; }
+.code { margin:8px 0; color:var(--accent); font:800 clamp(48px,14vw,76px)/1.2 monospace; letter-spacing:.12em; }
+#receive label { display:block; margin-bottom:10px; color:#c9d1d8; font-size:14px; }
+.code-input { width:100%; padding:22px; border:1px solid var(--line); border-radius:14px; outline:0; background:var(--panel); color:var(--text); text-align:center; font:700 34px/1 monospace; letter-spacing:.25em; }
+.code-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(71,230,170,.1); }
+.message { margin:8px 0 20px; padding:13px 16px; border-radius:10px; background:#412128; color:#ffb5c0; }
+footer { padding-top:24px; border-top:1px solid var(--line); color:#596573; text-align:center; font-size:11px; }
+.hidden { display:none!important; }
+.transmitter { margin-top:18px; padding:18px; border-radius:18px; background:#fff; }
+#pattern canvas { display:block; width:100%; aspect-ratio:1; image-rendering:pixelated; }
+.progress { background:#0b0f14; margin:18px -18px -18px; padding:16px 18px; border-radius:0 0 17px 17px; text-align:center; }
+.camera-stage { position:relative; width:100%; aspect-ratio:1; overflow:hidden; border-radius:18px; background:#050709; }
+#camera { width:100%; height:100%; object-fit:cover; }
+.guide { position:absolute; inset:14%; display:grid; place-items:end center; border:3px solid var(--accent); box-shadow:0 0 0 999px rgba(0,0,0,.35); }
+.guide span { margin-bottom:10px; padding:5px 9px; border-radius:5px; background:rgba(0,0,0,.75); font-size:11px; }
+.receive-progress { margin-top:20px; padding:16px; border:1px solid var(--line); border-radius:12px; }
+.receive-progress div { display:flex; justify-content:space-between; margin-bottom:10px; } progress { width:100%; accent-color:var(--accent); }
+@media (max-width:520px) { main { padding-top:22px; } .hero { padding:48px 0 30px; } }

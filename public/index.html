@@ -1,0 +1,20 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LightSend — カメラでデータ転送</title><link rel="stylesheet" href="./style.css"></head>
+<body><main>
+  <header><div class="logo">L</div><div><h1>LightSend</h1><p>画面からカメラへ、光で送る。</p></div></header>
+  <section class="hero"><span class="eyebrow">QR DATA TRANSFER</span><h2>データをQRに。<br><em>カメラで受け取る。</em></h2><p>ファイルを複数のQRコードへ分割し、もう一台の端末のカメラで順番に読み取って復元します。データが外部サーバーを通ることはありません。</p></section>
+  <nav class="tabs"><button class="tab active" data-tab="send">画面から送る</button><button class="tab" data-tab="receive">カメラで受け取る</button></nav>
+
+  <section id="send" class="panel active">
+    <label class="drop" id="drop-zone"><input type="file" id="file" hidden><span class="upload-icon">↑</span><strong>送るファイルを選ぶ</strong><small>小さなファイル向け・最大 256KB</small></label>
+    <div id="selected" class="selected hidden"></div><button id="send-button" class="primary hidden">光学送信を開始</button>
+    <div id="transmitter" class="transmitter hidden"><div id="pattern"></div><div class="progress"><span id="send-status">準備中</span><button id="stop-send" class="secondary">停止</button></div></div>
+  </section>
+
+  <section id="receive" class="panel">
+    <div id="camera-stage" class="camera-stage"><video id="camera" playsinline muted></video><div class="guide"><span>パターンを枠に合わせる</span></div></div>
+    <button id="camera-button" class="primary">カメラを開始</button><button id="switch-camera" class="secondary hidden">カメラ切替</button>
+    <div class="receive-progress"><div><span id="receive-status">待機中</span><strong id="receive-percent">0%</strong></div><progress id="receive-progress" max="100" value="0"></progress></div>
+  </section>
+  <div id="message" class="message hidden" role="status"></div>
+  <footer>LightSend QR v1 · カメラ映像やファイルはネットワークへ送信されません。</footer>
+</main><script src="./vendor/jsQR.js?v=3"></script><script type="module" src="./app.js?v=3"></script></body></html>
