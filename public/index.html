@@ -9,13 +9,13 @@
     <div id="selected" class="selected hidden"></div>
     <div id="speed-settings" class="speed-settings hidden"><label for="speed">送信速度</label><select id="speed"><option value="350">安定（カメラが遠い場合）</option><option value="250" selected>均衡</option><option value="180">高速（明るい環境向け）</option></select><small id="estimate"></small></div>
     <button id="send-button" class="primary hidden">QR送信を開始</button>
-    <div id="transmitter" class="transmitter hidden"><div id="pattern"></div><div class="progress"><span id="send-status">準備中</span><button id="stop-send" class="secondary">停止</button></div></div>
+    <div id="transmitter" class="transmitter hidden"><div id="pattern"></div><div class="progress"><span id="send-status">準備中</span><div class="repair"><input id="repair-frames" inputmode="numeric" placeholder="不足番号 例: 12, 38"><button id="repair-send">不足分だけ再送</button></div><button id="stop-send" class="secondary">停止</button></div></div>
   </section>
 
   <section id="receive" class="panel">
     <div id="camera-stage" class="camera-stage"><video id="camera" playsinline muted></video><div class="guide"><span>パターンを枠に合わせる</span></div></div>
     <button id="camera-button" class="primary">カメラを開始</button><button id="switch-camera" class="secondary hidden">カメラ切替</button>
-    <div class="receive-progress"><div><span id="receive-status">待機中</span><strong id="receive-percent">0%</strong></div><progress id="receive-progress" max="100" value="0"></progress></div>
+    <div class="receive-progress"><div><span id="receive-status">待機中</span><strong id="receive-percent">0%</strong></div><progress id="receive-progress" max="100" value="0"></progress><small id="missing-frames" class="missing"></small></div>
   </section>
   <div id="message" class="message hidden" role="status"></div>
   <footer>LightSend QR v1 · カメラ映像やファイルはネットワークへ送信されません。</footer>
