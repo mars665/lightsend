@@ -19,6 +19,8 @@ h2 em { color:var(--accent); font-style:normal; }
 .upload-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; color:#08110e; background:var(--accent); font-size:28px; }
 .drop strong { font-size:18px; } .drop small,.note { text-align:center; color:var(--muted); line-height:1.7; }
 .selected { padding:15px 18px; margin-top:14px; border:1px solid var(--line); border-radius:12px; color:#cdd5dc; }
+.speed-settings { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:10px 14px; margin-top:14px; padding:15px 18px; border:1px solid var(--line); border-radius:12px; }
+.speed-settings label { color:#cdd5dc; font-size:14px; }.speed-settings select { padding:10px; border:1px solid var(--line); border-radius:9px; background:var(--panel); color:var(--text); }.speed-settings small { grid-column:1/-1; color:var(--muted); }
 button { font:inherit; } .primary,.secondary { width:100%; padding:15px; margin-top:14px; border:0; border-radius:12px; font-weight:800; cursor:pointer; }
 .primary { background:var(--accent); color:#07130e; } .primary:disabled { opacity:.35; cursor:not-allowed; }
 .secondary { background:#202a34; color:var(--text); }
